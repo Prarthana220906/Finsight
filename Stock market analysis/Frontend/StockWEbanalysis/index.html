@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financial Market Trend Analyser</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- ── Navigation ── -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">▲</span>
+      <span class="brand-name">FINSIGHT</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link active">Dashboard</a>
+      <a href="pages/prediction.html" class="nav-link">ML Predictions</a>
+      <a href="pages/about.html" class="nav-link">About</a>
+    </div>
+    <div class="nav-clock" id="clock">--:--:--</div>
+  </nav>
+
+  <!-- ── Controls bar ── -->
+  <div class="controls-bar">
+    <div class="controls-inner">
+      <div class="control-group">
+        <label class="control-label">Stock symbol</label>
+        <input type="text" id="symbolInput" value="AAPL"
+               class="control-input" placeholder="e.g. TSLA">
+      </div>
+      <div class="control-group">
+        <label class="control-label">Time range</label>
+        <select id="rangeSelect" class="control-select">
+          <option value="1mo">1 Month</option>
+          <option value="3mo">3 Months</option>
+          <option value="1y" selected>1 Year</option>
+          <option value="2y">2 Years</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label class="control-label">Chart type</label>
+        <select id="chartTypeSelect" class="control-select">
+          <option value="line">Line</option>
+          <option value="bar">Volume bars</option>
+        </select>
+      </div>
+      <button class="btn-analyse" onclick="loadDashboard()">Analyse</button>
+    </div>
+  </div>
+
+  <!-- ── KPI cards ── -->
+  <div class="kpi-row" id="kpiRow">
+    <div class="kpi-card">
+      <div class="kpi-label">Current price</div>
+      <div class="kpi-value" id="kpiPrice">—</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Day change</div>
+      <div class="kpi-value" id="kpiChange">—</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">52-week high</div>
+      <div class="kpi-value" id="kpi52High">—</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">52-week low</div>
+      <div class="kpi-value" id="kpi52Low">—</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Volume</div>
+      <div class="kpi-value" id="kpiVolume">—</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">ML signal</div>
+      <div class="kpi-value" id="kpiSignal">—</div>
+    </div>
+  </div>
+  <!-- ── Main charts grid ── -->
+  <div class="charts-grid">
+    <div class="chart-card wide">
+      <div class="chart-header">
+        <span class="chart-title" id="priceChartTitle">AAPL — Price chart</span>
+        <div class="chart-badges">
+          <span class="badge badge-sma20" onclick="toggleMA('sma20')">SMA 20</span>
+          <span class="badge badge-sma50" onclick="toggleMA('sma50')">SMA 50</span>
+          <span class="badge badge-ema12" onclick="toggleMA('ema12')">EMA 12</span>
+        </div>
+      </div>
+      <canvas id="priceChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-header">
+        <span class="chart-title">RSI (14)</span>
+        <span class="rsi-badge" id="rsiBadge">—</span>
+      </div>
+      <canvas id="rsiChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-header">
+        <span class="chart-title">MACD</span>
+      </div>
+      <canvas id="macdChart"></canvas>
+    </div>
+
+    <div class="chart-card wide">
+      <div class="chart-header">
+        <span class="chart-title">Volume</span>
+      </div>
+      <canvas id="volumeChart"></canvas>
+    </div>
+  </div>
+
+  <!-- ── Footer ── -->
+  <footer class="footer">
+    <span>Financial Market Trend Analyser</span>
+    <span>Mini Project 4 — Web Technology</span>
+    <span>Data: Yahoo Finance API</span>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

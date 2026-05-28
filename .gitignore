@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+Fnenv/
+venv/
+.venv/
+
+
+# VS Code
+.vscode/
+
+# Node
+node_modules/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# System
+.DS_Store

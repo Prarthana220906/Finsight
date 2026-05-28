@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ML Predictions — MarketPulse</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand"><span class="brand-icon">▲</span><span class="brand-name">MarketPulse</span></div>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Dashboard</a>
+      <a href="prediction.html" class="nav-link active">ML Predictions</a>
+      <a href="iot.html" class="nav-link">IoT Live Feed</a>
+      <a href="about.html" class="nav-link">About</a>
+    </div>
+  </nav>
+
+  <div style="padding:28px">
+    <h2 style="margin-bottom:20px;font-size:18px">ML prediction engine</h2>
+
+    <div style="display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap">
+      <input type="text" id="mlSymbol" value="AAPL" placeholder="Symbol"
+             style="padding:8px 14px;border-radius:7px;border:1px solid rgba(255,255,255,0.1);
+                    background:#1a2236;color:#e2e8f0;font-size:14px">
+      <button onclick="loadPrediction()"
+              style="padding:8px 22px;border-radius:7px;border:none;
+                     background:#63d2ff;color:#0b0f1a;font-weight:700;cursor:pointer">
+        Predict
+      </button>
+    </div>
+
+    <div id="predResult" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px"></div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script>
+    async function loadPrediction() {
+      const symbol = document.getElementById('mlSymbol').value.toUpperCase();
+      const result = document.getElementById('predResult');
+      result.innerHTML = '<p style="color:#64748b">Loading prediction...</p>';
+
+      const ml = await fetchMLPrediction(symbol);
+      if (!ml || ml.error) {
+        result.innerHTML = `<p style="color:#f87171">Error: ${ml?.error ?? 'ML API offline. Run python api.py'}</p>`;
+        return;
+      }
+
+      const sigColor = ml.rf_signal === 'BUY' ? '#34d399' : ml.rf_signal === 'SELL' ? '#f87171' : '#fbbf24';
+      const chgColor = ml.pct_change >= 0 ? '#34d399' : '#f87171';
+
+      result.innerHTML = `
+        ${card('Symbol',          ml.symbol,                          '#e2e8f0')}
+        ${card('Current price',   '$' + ml.current_price,            '#e2e8f0')}
+        ${card('LSTM prediction', '$' + ml.lstm_prediction,          '#63d2ff')}
+        ${card('Expected change', (ml.pct_change >= 0 ? '+' : '') + ml.pct_change + '%', chgColor)}
+        ${card('RF signal',       ml.rf_signal,                      sigColor)}
+        ${card('Confidence',      ml.rf_confidence + '%',            '#a78bfa')}
+      `;
+    }
+
+    function card(label, value, color) {
+      return `<div style="background:#111827;border:1px solid rgba(255,255,255,0.08);
+                           border-radius:10px;padding:16px">
+                <div style="font-size:11px;color:#64748b;text-transform:uppercase;
+                             letter-spacing:0.5px;margin-bottom:6px">${label}</div>
+                <div style="font-size:22px;font-weight:700;font-family:Consolas,monospace;
+                             color:${color}">${value}</div>
+              </div>`;
+    }
+
+    loadPrediction();
+  </script>
+</body>
+</html>
